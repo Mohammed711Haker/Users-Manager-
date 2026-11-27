@@ -1,17 +1,35 @@
-# task_manager
+# Users Manager (Flutter + SQLite)
 
-A new Flutter project.
+A small app that stores users (name and age) in a local SQLite database and supports the four basic operations: create, read, update and delete.
 
-## Getting Started
+> **Status:** learning project for local databases in Flutter. The interface is in Arabic.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- List all saved users, with an empty-state message
+- Add a user with a name and age
+- Edit a user (pencil icon) and delete one (trash icon, with a confirmation dialog)
+- Data persists on the device between launches
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Tech stack
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter, [`sqflite`](https://pub.dev/packages/sqflite), [`path`](https://pub.dev/packages/path)
+
+## How the data is stored
+
+`lib/db_helper.dart` opens a database file named `user_data.db` and creates one table:
+
+```sql
+CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, nama TEXT, umur INTEGER)
+```
+
+`UserModel` converts between objects and database maps (`toMap` / `fromMap`).
+
+## Run
+
+```bash
+flutter pub get
+flutter run
+```
+
+On desktop, `sqflite` needs `sqflite_common_ffi`; the app is intended for Android and iOS.
